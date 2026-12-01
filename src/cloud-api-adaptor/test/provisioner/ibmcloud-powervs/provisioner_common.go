@@ -35,6 +35,8 @@ type IBMCloudPowerVSProvisioner struct {
 	ForwarderPort            string
 	ProxyTimeout             string
 	UsePublicIP              string
+	CaaImage                 string
+	CaaImageTag              string
 }
 
 func (p *IBMCloudPowerVSProvisioner) CreateCluster(ctx context.Context, cfg *envconf.Config) error {
@@ -85,6 +87,8 @@ func (p *IBMCloudPowerVSProvisioner) GetProperties(ctx context.Context, cfg *env
 		"FORWARDER_PORT":              p.ForwarderPort,
 		"PROXY_TIMEOUT":               p.ProxyTimeout,
 		"USE_PUBLIC_IP":               p.UsePublicIP,
+		"CAA_IMAGE":                   p.CaaImage,
+		"CAA_IMAGE_TAG":               p.CaaImageTag,
 	}
 }
 
