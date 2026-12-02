@@ -121,6 +121,7 @@ jobs:
           IBMCLOUD_API_KEY: ${{ secrets.IBMCLOUD_API_KEY }}
           IBMCLOUD_ACCOUNT_ID: ${{ secrets.IBMCLOUD_ACCOUNT_ID }}
           POWERVS_SSH_KEY_NAME: ${{ secrets.POWERVS_SSH_KEY_NAME }}
+          CAA_IMAGE: ${{ env.CAA_IMAGE }}
         run: |
           cat <<EOF > powervs.properties
           IBMCLOUD_API_KEY="${IBMCLOUD_API_KEY}"
@@ -130,8 +131,7 @@ jobs:
           POWERVS_IMAGE_ID="8442961f-089b-4caa-8dda-0b883c730286"
           POWERVS_NETWORK_ID="31ed8b0a-0e28-4957-a7a9-2e773976b646"
           POWERVS_SSH_KEY_NAME="${POWERVS_SSH_KEY_NAME}"
-          CAA_IMAGE="${CAA_IMAGE%:*}"
-          CAA_IMAGE_TAG="${CAA_IMAGE##*:}"
+          CAA_IMAGE="${CAA_IMAGE}"
           KIND_CONFIG_FILE="../../ibmcloud-powervs/e2e/kind-config.yaml"
           FORWARDER_PORT="2005"
           PROXY_TIMEOUT="15m"

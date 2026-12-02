@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
+	"strings"
 
 	pv "github.com/confidential-containers/cloud-api-adaptor/src/cloud-api-adaptor/test/provisioner"
 	log "github.com/sirupsen/logrus"
@@ -51,13 +52,14 @@ func (ic *IBMCloudPowerVSInstallChart) Configure(ctx context.Context, cfg *envco
 	const chartProvider = "ibmcloud-powervs"
 
 	// Handle CAA image
-	if img := properties["CAA_IMAGE"]; img != "" {
-		log.Infof("Configuring helm: CAA image name %q", img)
-		ic.Helm.OverrideValues["image.name"] = img
-	}
-	if tag := properties["CAA_IMAGE_TAG"]; tag != "" {
-		log.Infof("Configuring helm: CAA image tag %q", tag)
-		ic.Helm.OverrideValues["image.tag"] = tag
+	if imgProp := properties["CAA_IMAGE"]; imgProp != "" {
+		parts := strings.Split(imgProp, ":")
+		log.Infof("Configuring helm: CAA image name %q", parts[0])
+		ic.Helm.OverrideValues["image.name"] = parts[0]
+		if len(parts) > 1 {
+			log.Infof("Configuring helm: CAA image tag %q", parts[1])
+			ic.Helm.OverrideValues["image.tag"] = parts[1]
+		}
 	}
 
 	// Set IBM Cloud API key as a provider secret.

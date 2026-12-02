@@ -43,6 +43,5 @@ func newIBMCloudPowerVSProvisioner(properties map[string]string) (*IBMCloudPower
 		ProxyTimeout:             properties["PROXY_TIMEOUT"],
 		UsePublicIP:              properties["USE_PUBLIC_IP"],
 		CaaImage:                 properties["CAA_IMAGE"],
-		CaaImageTag:              properties["CAA_IMAGE_TAG"],
 	}, nil
 }
