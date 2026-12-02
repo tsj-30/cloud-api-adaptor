@@ -9,10 +9,8 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
-	"strings"
 
 	pv "github.com/confidential-containers/cloud-api-adaptor/src/cloud-api-adaptor/test/provisioner"
-	log "github.com/sirupsen/logrus"
 	"sigs.k8s.io/e2e-framework/pkg/envconf"
 )
 
@@ -50,17 +48,6 @@ func (ic *IBMCloudPowerVSInstallChart) Uninstall(ctx context.Context, cfg *envco
 
 func (ic *IBMCloudPowerVSInstallChart) Configure(ctx context.Context, cfg *envconf.Config, properties map[string]string) error {
 	const chartProvider = "ibmcloud-powervs"
-
-	// Handle CAA image
-	if imgProp := properties["CAA_IMAGE"]; imgProp != "" {
-		parts := strings.Split(imgProp, ":")
-		log.Infof("Configuring helm: CAA image name %q", parts[0])
-		ic.Helm.OverrideValues["image.name"] = parts[0]
-		if len(parts) > 1 {
-			log.Infof("Configuring helm: CAA image tag %q", parts[1])
-			ic.Helm.OverrideValues["image.tag"] = parts[1]
-		}
-	}
 
 	// Set IBM Cloud API key as a provider secret.
 	if key := properties["IBMCLOUD_API_KEY"]; key != "" {
